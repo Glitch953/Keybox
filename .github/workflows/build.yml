@@ -1,0 +1,41 @@
+name: Build exe
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install tools
+        run: pip install -r requirements.txt pytest pyinstaller
+
+      - name: Run tests
+        run: pytest
+
+      - name: Build exe
+        run: pyinstaller --onefile --windowed --name Keybox app.py
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Keybox
+          path: dist/Keybox.exe
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          files: dist/Keybox.exe
+          generate_release_notes: true
