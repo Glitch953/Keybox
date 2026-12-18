@@ -50,3 +50,7 @@ pytest
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Author
+
+**Created by Ahmad Alhalawani**

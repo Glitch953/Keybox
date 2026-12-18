@@ -1,4 +1,4 @@
-"""Keybox - a small offline password manager."""
+"""Keybox -  small offline password manager."""
 
 import time
 import tkinter as tk
